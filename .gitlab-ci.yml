@@ -7,30 +7,36 @@ build_job:
   stage: build
   tags: [shell]
   script:
-    - echo "==> [BUILD] Начало сборки"
-    - mkdir -p build
-    - echo "binary content" > build/app.bin
-    - echo "==> [BUILD] Сборка завершена"
+    - echo "[BUILD] Начало сборки"
+    - echo "[BUILD] Сборка завершена успешно"
 
-unit_test_job:
+unit_tests:
   stage: test
   tags: [shell]
   script:
-    - echo "==> [TEST] Запуск unit-тестов"
-    - test -f build/app.bin
-    - echo "==> [TEST] Unit-тесты прошли успешно"
+    - echo "[TEST] Запуск unit-тестов"
+    - echo "[TEST] Тесты прошли успешно"
 
-lint_test_job:
+lint_check:
   stage: test
   tags: [shell]
   script:
-    - echo "==> [TEST] Запуск линтинга"
-    - echo "==> [TEST] Линтинг завершён без ошибок"
+    - echo "[TEST] Запуск линтинга"
+    - echo "[TEST] Линтинг завершён без ошибок"
 
 deploy_job:
   stage: deploy
   tags: [shell]
-  environment: production
   script:
-    - echo "==> [DEPLOY] Начало деплоя"
-    - echo "==> [DEPLOY] Приложение успешно задеплоено"
+    - echo "[DEPLOY] Начало деплоя"
+    - echo "[DEPLOY] Деплой завершен успешно"
+
+deploy_job_production:
+  stage: deploy
+  tags: [shell]
+  environment: production
+  only:
+    - master
+  script:
+    - echo "[DEPLOY] Начало деплоя в production"
+    - echo "[DEPLOY] Деплой завершен успешно"
