@@ -1,26 +1,36 @@
 stages:
-  - test
   - build
-  - posttest
-
-test_job:
-  stage: test
-  script:
-    - echo "Запуск автоматических тестов"
-    - echo "Тесты прошли успешно"
-  tags: [shell]
+  - test
+  - deploy
 
 build_job:
   stage: build
+  tags: [shell]
   script:
-    - echo "Сборка приложения"
+    - echo "==> [BUILD] Начало компиляции"
     - mkdir -p build
     - echo "binary content" > build/app.bin
-  tags: [shell]
+    - echo "==> [BUILD] Сборка завершена"
 
-abstract_posttest:
-  stage: posttest
-  script:
-    - echo "Абстрактный тест после сборки"
-    - test -f build/app.bin && echo "Пост-тест завершён"
+unit_test_job:
+  stage: test
   tags: [shell]
+  script:
+    - echo "==> [TEST] Запуск unit-тестов"
+    - test -f build/app.bin
+    - echo "==> [TEST] Unit-тесты прошли успешно"
+
+lint_test_job:
+  stage: test
+  tags: [shell]
+  script:
+    - echo "==> [TEST] Запуск линтинга"
+    - echo "==> [TEST] Линтинг завершён без ошибок"
+
+deploy_job:
+  stage: deploy
+  tags: [shell]
+  environment: production
+  script:
+    - echo "==> [DEPLOY] Начало деплоя"
+    - echo "==> [DEPLOY] Приложение успешно задеплоено"
