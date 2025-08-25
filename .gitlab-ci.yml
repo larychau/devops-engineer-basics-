@@ -1,0 +1,23 @@
+stages:
+  - test
+  - build
+  - post-test
+
+test_job:
+  stage: test
+  script:
+    - echo "Running automated tests..."
+    - echo "Tests passed"
+
+build_job:
+  stage: build
+  script:
+    - echo "Building application..."
+    - mkdir -p build
+    - echo "binary content" > build/app.bin
+
+abstract_test_job:
+  stage: post-test
+  script:
+    - echo "Running abstract post-build test..."
+    - test -f build/app.bin && echo "Abstract test passed"
