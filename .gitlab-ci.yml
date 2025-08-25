@@ -1,23 +1,26 @@
 stages:
   - test
   - build
-  - post-test
+  - posttest
 
 test_job:
   stage: test
   script:
-    - echo "Running automated tests..."
-    - echo "Tests passed"
+    - echo "Запуск автоматических тестов"
+    - echo "Тесты прошли успешно"
+  tags: [shell]
 
 build_job:
   stage: build
   script:
-    - echo "Building application..."
+    - echo "Сборка приложения"
     - mkdir -p build
     - echo "binary content" > build/app.bin
+  tags: [shell]
 
-abstract_test_job:
-  stage: post-test
+abstract_posttest:
+  stage: posttest
   script:
-    - echo "Running abstract post-build test..."
-    - test -f build/app.bin && echo "Abstract test passed"
+    - echo "Абстрактный тест после сборки"
+    - test -f build/app.bin && echo "Пост-тест завершён"
+  tags: [shell]
